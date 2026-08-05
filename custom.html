@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viber — Custom in-app chat concepts</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --viber:#7360F2;--viber-2:#8F7FF5;--viber-dk:#59267C;--viber-deep:#3B1E63;
+    --violet-bg:#EFEAFE;--rx:#F0F0F5;--ink:#1F1B2E;--muted:#8E8E93;--line:#EFEFF4;
+    --rakuten:#BF0000;--rakuten-dk:#8a0000;
+  }
+  body{font-family:-apple-system,'SF Pro Text','Roboto','Helvetica Neue',Arial,sans-serif;min-height:100vh;
+       background:radial-gradient(1100px 620px at 50% -12%, rgba(115,96,242,.5), transparent 60%),#221046;color:#fff}
+  .viewswitch{position:fixed;bottom:16px;left:16px;z-index:300;display:flex;gap:2px;background:#fff;border:1px solid #e7e4f2;border-radius:999px;padding:3px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .viewswitch a{font-size:12px;color:#6c6885;text-decoration:none;padding:6px 13px;border-radius:999px}
+  .viewswitch a.on{background:var(--viber);color:#fff;font-weight:600}
+
+  .intro{text-align:center;padding:34px 24px 8px;display:flex;flex-direction:column;align-items:center}
+  .intro .logo{display:flex;align-items:center;gap:10px}
+  .intro .logo .fl{width:38px;height:38px}
+  .intro .logo .wm{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .intro h1{font-size:24px;font-weight:800;margin:14px 0 6px}
+  .intro p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.55;max-width:760px}
+  .intro .note{font-size:12px;color:rgba(255,255,255,.5);margin-top:10px;max-width:620px}
+
+  .grid{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:1300px;margin:26px auto 70px;padding:0 24px}
+  .slot{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .slot figcaption{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 15px;border-radius:999px;text-align:center;max-width:290px}
+  .slot .stylebadge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:3px 9px;border-radius:999px;margin-bottom:-4px}
+
+  .card{width:300px;height:530px;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:13px;box-shadow:0 30px 66px rgba(0,0,0,.5);border:6px solid #0c0a16}
+  .card .sb{display:flex;justify-content:space-between;padding:10px 20px 2px;font-size:12px;font-weight:600;flex:0 0 auto}
+  .chead{display:flex;align-items:center;gap:10px;padding:10px 15px;flex:0 0 auto}
+  .cav{width:36px;height:36px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+  .chead .nm{font-size:14.5px;font-weight:700;line-height:1.15}
+  .chead .st{font-size:11px;display:flex;align-items:center;gap:5px;margin-top:1px}
+  .chead .st i{width:7px;height:7px;border-radius:50%;background:#4AA994;display:inline-block}
+  .cbody{flex:1;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+  .bb{max-width:85%;padding:9px 12px;font-size:12.8px;line-height:1.45;border-radius:15px}
+  .bb.in{align-self:flex-start;border-bottom-left-radius:5px}
+  .bb.out{align-self:flex-end;border-bottom-right-radius:5px}
+  .cinput{display:flex;align-items:center;gap:8px;padding:10px 13px;flex:0 0 auto}
+  .cinput .box{flex:1;border-radius:999px;padding:9px 13px;font-size:12px}
+  .cinput .snd{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .cinput .snd svg{width:15px;height:15px}
+  .actioncard{align-self:stretch;border-radius:14px;padding:12px;margin:1px 0}
+  .actioncard .r{display:flex;justify-content:space-between;font-size:12px;margin-top:6px}
+  .actioncard .r:first-of-type{margin-top:0}
+  .actioncard .amt{font-size:21px;font-weight:800;margin:8px 0 2px}
+  .actioncard .btn{margin-top:10px;text-align:center;border-radius:10px;padding:9px;font-weight:800;font-size:12.5px}
+
+  /* ===== 1 · Viber native (light purple) ===== */
+  .c-native{background:#fff;color:var(--ink)}
+  .c-native .sb{color:#1f1b2e}
+  .c-native .chead{background:#fff;border-bottom:1px solid var(--line)}
+  .c-native .cav{background:#7360F2}
+  .c-native .chead .nm{color:#1f1b2e}.c-native .chead .st{color:var(--muted)}
+  .c-native .cbody{background:#fff}
+  .c-native .bb.in{background:var(--rx);color:#1a1a1a}
+  .c-native .bb.out{background:#7360F2;color:#fff}
+  .c-native .actioncard{background:#faf8ff;border:1px solid #e6ddfb}
+  .c-native .actioncard .lab{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--viber)}
+  .c-native .actioncard .amt{color:#1f1b2e}
+  .c-native .actioncard .r{color:#5b5773}.c-native .actioncard .r b{color:#1f1b2e}
+  .c-native .actioncard .btn{background:#7360F2;color:#fff}
+  .c-native .cinput{background:#fff;border-top:1px solid var(--line)}
+  .c-native .cinput .box{background:var(--rx);color:#9a97ad}
+  .c-native .cinput .snd{background:#7360F2;color:#fff}
+  .badge-native{background:var(--violet-bg);color:var(--viber-dk)}
+
+  /* ===== 2 · Dark premium (glass) ===== */
+  .c-dark{color:#fff;background:radial-gradient(120% 80% at 82% 0%, #6b46d9 0%, #3b1e63 46%, #180b30 100%)}
+  .c-dark .cav{background:rgba(255,255,255,.15)}
+  .c-dark .chead .nm{color:#fff}.c-dark .chead .st{color:#c9b8ff}
+  .c-dark .bb.in{background:rgba(255,255,255,.12);color:#f2eefc;border:1px solid rgba(255,255,255,.14)}
+  .c-dark .bb.out{background:#8F7FF5;color:#fff}
+  .c-dark .actioncard{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+  .c-dark .actioncard .lab{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#c9b8ff}
+  .c-dark .actioncard .r{color:#d7ccf5}.c-dark .actioncard .r b{color:#fff}
+  .c-dark .actioncard .amt{color:#fff}
+  .c-dark .actioncard .btn{background:#fff;color:#3b1e63}
+  .c-dark .cinput .box{background:rgba(255,255,255,.12);color:#c9c3e0;border:1px solid rgba(255,255,255,.16)}
+  .c-dark .cinput .snd{background:#8F7FF5;color:#fff}
+  .badge-dark{background:#3b1e63;color:#c9b8ff}
+
+  /* ===== 3 · Minimal light ===== */
+  .c-min{background:#fff;color:#15131f}
+  .c-min .sb{color:#15131f}
+  .c-min .chead{background:#fff;border-bottom:1px solid #f0eef6;padding-top:14px}
+  .c-min .cav{background:#15131f;border-radius:12px}
+  .c-min .chead .nm{color:#15131f;font-weight:800}
+  .c-min .chead .st{color:#a7a3b5}.c-min .chead .st i{background:#7360F2}
+  .c-min .cbody{background:#fff;gap:12px;padding:18px 16px}
+  .c-min .bb{border-radius:12px;font-size:13px}
+  .c-min .bb.in{background:#f5f4f8;color:#2a2636}
+  .c-min .bb.out{background:#15131f;color:#fff}
+  .c-min .kbline{align-self:flex-start;border-left:2px solid #7360F2;padding:2px 0 2px 12px;color:#5b5773;font-size:12.5px;line-height:1.5}
+  .c-min .cinput{border-top:1px solid #f0eef6}
+  .c-min .cinput .box{background:#f5f4f8;color:#a7a3b5}
+  .c-min .cinput .snd{background:#15131f;color:#fff}
+  .badge-min{background:#f0eef6;color:#15131f}
+
+  /* ===== 4 · Rakuten brand ===== */
+  .c-rak{background:#fff;color:#1a1a1a}
+  .c-rak .sb{color:#1a1a1a}
+  .c-rak .chead{background:var(--rakuten);color:#fff}
+  .c-rak .cav{background:#fff;color:var(--rakuten);font-weight:900;font-size:18px}
+  .c-rak .chead .nm{color:#fff}.c-rak .chead .st{color:rgba(255,255,255,.85)}.c-rak .chead .st i{background:#fff}
+  .c-rak .cbody{background:#fbf7f7}
+  .c-rak .bb.in{background:#fff;color:#1a1a1a;border:1px solid #f0dede}
+  .c-rak .bb.out{background:var(--rakuten);color:#fff}
+  .c-rak .actioncard{background:#fff;border:1px solid #f0dede}
+  .c-rak .actioncard .lab{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--rakuten)}
+  .c-rak .actioncard .r{color:#6b5b5b}.c-rak .actioncard .r b{color:#1a1a1a}
+  .c-rak .actioncard .amt{color:#1a1a1a}
+  .c-rak .actioncard .btn{background:var(--rakuten);color:#fff}
+  .c-rak .cinput{background:#fff;border-top:1px solid #f0dede}
+  .c-rak .cinput .box{background:#fbf1f1;color:#b89a9a}
+  .c-rak .cinput .snd{background:var(--rakuten);color:#fff}
+  .badge-rak{background:#f7dede;color:var(--rakuten-dk)}
+
+  .sendsvg{width:15px;height:15px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="viberMark" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="14" fill="#7360F2"/>
+    <path fill="#fff" d="M24 9c-6.7 0-12 4.3-12 10.6 0 3.2 1.5 5.9 3.9 7.8v4.9l4.2-2.4c1.2.3 2.5.5 3.9.5 6.7 0 12-4.3 12-10.6S30.7 9 24 9z"/>
+    <path fill="#7360F2" d="M20.1 16.4c-.3-.1-.6 0-.8.2-.4.4-.9 1-1 1.7-.1.9.3 1.8 1.4 2.9 1.1 1.1 2.9 2.3 4.7 2.3.8 0 1.4-.5 1.8-1 .2-.2.2-.6 0-.8l-1.4-1.1c-.2-.2-.5-.1-.7 0l-.5.5c-.1.1-.3.2-.5.1-.5-.2-1.1-.6-1.6-1.1s-.7-1-.8-1.4c0-.1 0-.3.1-.4l.4-.4c.1-.2.2-.4.1-.6l-.7-1.5c0-.1-.1-.2-.2-.2z"/>
+  </symbol>
+  <symbol id="viberGlow" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="14" fill="#fff"/>
+    <path fill="#7360F2" d="M24 9c-6.7 0-12 4.3-12 10.6 0 3.2 1.5 5.9 3.9 7.8v4.9l4.2-2.4c1.2.3 2.5.5 3.9.5 6.7 0 12-4.3 12-10.6S30.7 9 24 9z"/>
+    <path fill="#fff" d="M20.1 16.4c-.3-.1-.6 0-.8.2-.4.4-.9 1-1 1.7-.1.9.3 1.8 1.4 2.9 1.1 1.1 2.9 2.3 4.7 2.3.8 0 1.4-.5 1.8-1 .2-.2.2-.6 0-.8l-1.4-1.1c-.2-.2-.5-.1-.7 0l-.5.5c-.1.1-.3.2-.5.1-.5-.2-1.1-.6-1.6-1.1s-.7-1-.8-1.4c0-.1 0-.3.1-.4l.4-.4c.1-.2.2-.4.1-.6l-.7-1.5c0-.1-.1-.2-.2-.2z"/>
+  </symbol>
+  <symbol id="sendArrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+</defs></svg>
+
+<div class="intro">
+  <div class="logo"><svg class="fl"><use href="#viberGlow"/></svg><span class="wm">Viber</span></div>
+  <h1>One agent. Any look and feel.</h1>
+  <p>The same live Ada agent — same knowledge, playbooks and actions — rendered in four completely different in-app chat designs. Ada's front end is fully themeable, so the chat can match Viber exactly, go dark and premium, strip back to minimal, or re-skin to the wider Rakuten brand.</p>
+  <div class="note">Design concepts for the demo. Final styling maps to Viber's real app screenshots &amp; design tokens (App Store / Brand Center).</div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 · Viber native -->
+  <figure class="slot">
+    <span class="stylebadge badge-native">Native Viber</span>
+    <div class="card c-native">
+      <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="chead"><div class="cav"><svg width="28" height="28" viewBox="0 0 48 48"><use href="#viberGlow"/></svg></div><div><div class="nm">Viber Assistant</div><div class="st"><i></i> online</div></div></div>
+      <div class="cbody">
+        <div class="bb out">My €200 to mum is still pending 😟</div>
+        <div class="bb in">Your money's safe — she hasn't activated her wallet yet, so it's held for you:</div>
+        <div class="actioncard">
+          <div class="lab">💳 Viber Pay · Transfer</div>
+          <div class="r"><span>Ref</span><b>VP-8847213</b></div>
+          <div class="r"><span>Status</span><b>Pending · 5 days left</b></div>
+          <div class="amt">€200.00</div>
+          <div class="btn">Cancel &amp; return to wallet</div>
+        </div>
+        <div class="bb in">Done ✅ €200 is back in your wallet.</div>
+      </div>
+      <div class="cinput"><div class="box">Message</div><div class="snd"><svg class="sendsvg"><use href="#sendArrow"/></svg></div></div>
+    </div>
+    <figcaption>Pixel-matched to the Viber app — purple, bubbles &amp; all</figcaption>
+  </figure>
+
+  <!-- 2 · Dark premium -->
+  <figure class="slot">
+    <span class="stylebadge badge-dark">Dark · premium</span>
+    <div class="card c-dark">
+      <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="chead"><div class="cav"><svg width="24" height="24" viewBox="0 0 48 48"><use href="#viberGlow"/></svg></div><div><div class="nm">Viber Assistant</div><div class="st"><i></i> live · secure</div></div></div>
+      <div class="cbody">
+        <div class="bb out">My credit got taken but the call never connected</div>
+        <div class="bb in">You shouldn't be charged for a call that didn't connect. I checked it:</div>
+        <div class="actioncard">
+          <div class="lab">📞 Viber Out · Call</div>
+          <div class="r"><span>To</span><b>Ukraine mobile</b></div>
+          <div class="r"><span>Status</span><b>Not connected</b></div>
+          <div class="amt">+ $0.45 re-credited</div>
+          <div class="btn">View new balance</div>
+        </div>
+        <div class="bb in">Refunded to your balance — anything else? 💜</div>
+      </div>
+      <div class="cinput"><div class="box">Message</div><div class="snd"><svg class="sendsvg"><use href="#sendArrow"/></svg></div></div>
+    </div>
+    <figcaption>Dark glass theme for a premium in-app feel</figcaption>
+  </figure>
+
+  <!-- 3 · Minimal -->
+  <figure class="slot">
+    <span class="stylebadge badge-min">Minimal</span>
+    <div class="card c-min">
+      <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="chead"><div class="cav"><svg width="22" height="22" viewBox="0 0 48 48"><use href="#viberMark"/></svg></div><div><div class="nm">Help</div><div class="st"><i></i> Powered by Ada</div></div></div>
+      <div class="cbody">
+        <div class="bb out">Can I call a normal landline with Viber?</div>
+        <div class="kbline">Yes — that's <b>Viber Out</b>. You can call any landline or mobile worldwide, and the person you call needs no Viber app and no internet.</div>
+        <div class="bb out">How much to call someone without Viber?</div>
+        <div class="kbline">Pay-as-you-go <b>World Credit</b> (per-minute by country) or a monthly <b>calling plan</b> like World Unlimited.</div>
+      </div>
+      <div class="cinput"><div class="box">Ask a question…</div><div class="snd"><svg class="sendsvg"><use href="#sendArrow"/></svg></div></div>
+    </div>
+    <figcaption>Stripped-back, content-first, whitespace-led</figcaption>
+  </figure>
+
+  <!-- 4 · Rakuten brand -->
+  <figure class="slot">
+    <span class="stylebadge badge-rak">Rakuten brand</span>
+    <div class="card c-rak">
+      <div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="chead"><div class="cav">R</div><div><div class="nm">Rakuten Viber</div><div class="st"><i></i> Assistant</div></div></div>
+      <div class="cbody">
+        <div class="bb out">Why is my Viber Pay verification still pending?</div>
+        <div class="bb in">It's still under review — Viber Pay is regulated, so every ID is checked.</div>
+        <div class="actioncard">
+          <div class="lab">🪪 Verification</div>
+          <div class="r"><span>Status</span><b>Under review</b></div>
+          <div class="r"><span>Submitted</span><b>26 Jul</b></div>
+          <div class="btn">Don't re-submit — I'll track it</div>
+        </div>
+        <div class="bb in">Full verification unlocks your IBAN &amp; withdrawals.</div>
+      </div>
+      <div class="cinput"><div class="box">Message</div><div class="snd"><svg class="sendsvg"><use href="#sendArrow"/></svg></div></div>
+    </div>
+    <figcaption>Re-skinned to the parent Rakuten brand (crimson)</figcaption>
+  </figure>
+
+</div>
+
+<div class="viewswitch">
+  <a href="index.html">Web</a>
+  <a href="channels.html">Channels</a>
+  <a href="app.html">App</a>
+  <a class="on" href="custom.html">Custom UI</a>
+</div>
+
+</body>
+</html>
