@@ -195,6 +195,45 @@
   .voice .vbtn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#EFEAFE;color:var(--brand-dk)}
   .voice .vbtn svg{width:19px;height:19px}
   .voice .vbtn.end{background:#F86359;color:#fff}
+
+  /* ===== Web Search (AI answers) ===== */
+  .t-search{background:linear-gradient(135deg,#8F7FF5,#3B1E63)}
+  .search-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(40,15,80,.13);overflow:hidden}
+  .search-top{background:var(--brand-navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:11px}
+  .search-top .vmark{width:30px;height:30px;flex:0 0 auto}
+  .search-top .st-t{font-size:14.5px;font-weight:800;flex:1}
+  .search-top .ai-badge{font-size:11px;font-weight:700;background:rgba(143,127,245,.3);border:1px solid rgba(143,127,245,.55);color:#e0d6ff;padding:4px 10px;border-radius:999px}
+  .search-in{padding:18px 20px}
+  .search-bar{display:flex;align-items:center;gap:10px;border:2px solid var(--brand);border-radius:12px;padding:5px 5px 5px 14px;box-shadow:0 6px 18px rgba(115,96,242,.14)}
+  .search-bar > svg{width:20px;height:20px;color:var(--muted);flex:0 0 auto}
+  .search-bar input{flex:1;border:0;outline:none;font-size:15px;color:var(--ink);background:transparent;padding:9px 0}
+  .search-bar button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;flex:0 0 auto}
+  .search-bar button:hover{background:var(--brand-dk)}
+  .search-suggest{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .search-suggest button{background:#f4f1fc;border:1px solid var(--line);color:var(--brand-dk);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+  .search-suggest button:hover{background:#e9e2fb}
+  .search-result{margin-top:16px;display:none}
+  .search-result.show{display:block;animation:wsfade .3s ease}
+  @keyframes wsfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ans-card{background:linear-gradient(135deg,#f6f2ff,#efeafe);border:1px solid #ddd0fb;border-radius:14px;padding:15px 16px}
+  .ans-head{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--brand-dk);text-transform:uppercase;letter-spacing:.5px}
+  .ans-head .vmark{width:22px;height:22px;flex:0 0 auto}
+  .ans-head .live{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--brand);text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:5px}
+  .ans-head .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#4AA994;display:inline-block}
+  .ans-body{font-size:14px;line-height:1.6;color:#2b2840;margin-top:10px;min-height:20px}
+  .ans-body b{color:var(--brand-navy)}
+  .ans-foot{margin-top:13px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+  .ans-foot .hf{display:flex;gap:6px}
+  .ans-foot .hf span{border:1px solid #ddd0fb;border-radius:999px;padding:3px 10px;cursor:default;background:#fff}
+  .rel{margin-top:16px}
+  .rel-h{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+  .rel-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--ink);margin-bottom:8px;transition:border-color .15s,background .15s}
+  .rel-item:hover{border-color:var(--brand);background:#faf8ff}
+  .rel-item .ri-ic{width:30px;height:30px;border-radius:8px;background:var(--violet-bg);display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:15px}
+  .rel-item .ri-t{flex:1}
+  .rel-item .ri-title{font-size:13.5px;font-weight:600}
+  .rel-item .ri-cat{font-size:11px;color:var(--muted);margin-top:1px}
+  .rel-item .ri-chev{color:var(--muted);font-size:18px}
 </style>
 </head>
 <body>
@@ -222,6 +261,11 @@
 <div class="layout">
   <aside class="rail">
     <div class="rail-label">Channels</div>
+
+    <div class="ms-item" data-ch="websearch" onclick="select('websearch')">
+      <div class="ms-ico t-search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5-5"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke-width="1.5"/></svg></div>
+      <div class="ms-tt"><div class="n">Web Search</div><div class="d">AI answers + FAQ links · Conversation API</div></div>
+    </div>
 
     <div class="ms-item" data-ch="webform" onclick="select('webform')">
       <div class="ms-ico t-web"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
@@ -308,6 +352,37 @@
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
             <div class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
           </div>
+        </div>
+      </div>
+
+      <!-- WEB SEARCH (AI answers) -->
+      <div class="ms-panel wide" data-ch="websearch">
+        <div class="search-wrap">
+          <div class="search-top"><svg class="vmark"><use href="#viberMarkGlow"/></svg><div class="st-t">Viber Help Center — Search</div><span class="ai-badge">✨ AI-powered</span></div>
+          <div class="search-in">
+            <div class="search-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="wsInput" placeholder="Search for help — Viber Pay, Viber Out, your account…" onkeydown="if(event.key==='Enter')wsSearch()">
+              <button onclick="wsSearch()">Search</button>
+            </div>
+            <div class="search-suggest">Try:
+              <button onclick="wsAsk('Why is my Viber Pay payment pending?')">Viber Pay payment pending</button>
+              <button onclick="wsAsk('I topped up Viber Out but the credit is not showing')">Viber Out top-up missing</button>
+              <button onclick="wsAsk('Can I call a landline with Viber?')">Call a landline</button>
+              <button onclick="wsAsk('How do I cancel a Viber Out plan?')">Cancel a plan</button>
+            </div>
+            <div class="search-result" id="wsResult"></div>
+          </div>
+        </div>
+        <div class="api-flow">
+          <div class="h"><span class="tag">SE</span> How the search bar answers</div>
+<pre><span class="cmt">// Help Center search box → Ada Conversation API (server-side)</span>
+POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversations/{id}/messages</span>
+{ <span class="str">"author"</span>: { <span class="str">"role"</span>: <span class="str">"end_user"</span> },
+  <span class="str">"content"</span>: { <span class="str">"body"</span>: <span class="str">"Why is my Viber Pay payment pending?"</span> } }
+
+<span class="cmt">// Ada returns a generated answer + cited knowledge articles ↓</span>
+<span class="cmt">// rendered inline as the search result, linking to the FAQ pages.</span></pre>
         </div>
       </div>
 
@@ -480,6 +555,7 @@ POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversatio
 
 <script>
   var CH = {
+    websearch:{name:"Web Search", tag:"Help Center search → Ada Conversation API → an AI answer with links to the matching FAQ articles"},
     viber:{name:"Viber", tag:"In-app Viber chat · a Viber Pay transfer stuck on “Pending”, resolved end to end by Ada"},
     webform:{name:"Web Contact Form", tag:"Help Center contact form → Ada Email API → reply from support@viber.com"},
     email:{name:"Email", tag:"Asynchronous · Ada replies from support@viber.com — answering the web form about Viber Pay KYC"},
@@ -495,6 +571,48 @@ POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversatio
     document.querySelectorAll('.ms-panel').forEach(function(p){ p.classList.toggle('show', p.dataset.ch===ch); });
     document.getElementById('stageName').textContent = CH[ch].name;
     document.getElementById('stageTag').textContent = CH[ch].tag;
+  }
+
+  // ===== Web Search (AI answers) — scripted from the Viber knowledge base =====
+  var WS_DEFAULT = { answer:"I can help with Viber Pay, Viber Out, account &amp; activation, privacy, and how Viber's features work. Try one of the suggested searches above, or type a full question — I'll give you a direct answer and link you to the right help article.", articles:[{t:"What is Viber Pay, and which countries can I use it in?",c:"Viber Pay"},{t:"How does Viber Out work?",c:"Viber Out"}] };
+  var WS = [
+    { rx:/pending|stuck|sent .*(not|never)|didn.?t (get|receive)|transfer|where.*money/i,
+      answer:"A Viber Pay transfer shows <b>Pending</b> when the person you sent to hasn't activated their Viber Pay wallet yet — your money is held safely for a <b>7-day claim window</b>. If it isn't claimed in time, the full amount returns to your wallet automatically. Sent to the wrong number? You can cancel it while it's still pending and the money comes straight back.",
+      articles:[{t:"My Viber Pay transfer is stuck on “Pending” — is my money safe?",c:"Viber Pay"},{t:"I sent money on Viber Pay but the recipient never received it",c:"Viber Pay"}] },
+    { rx:/top.?up|credit.*(not|isn.?t|no).*(show|appear)|balance.*(zero|empty|missing)|not showing/i,
+      answer:"If your Viber Out top-up isn't showing, it's usually still <b>processing</b> — card top-ups take a few minutes and bank transfers up to a couple of days, then the credit appears automatically. Please <b>don't buy again</b> meanwhile, so you're not charged twice. Credit is tied to your phone number, so after a number change it may be on the old one.",
+      articles:[{t:"I topped up my Viber Out credit but it's not showing in my balance",c:"Viber Out"},{t:"Can I get a refund for Viber Out credit or a calling plan?",c:"Viber Out"}] },
+    { rx:/landline|call .*(normal|regular|phone number|real)|non.?viber|without viber|abroad/i,
+      answer:"Yes — that's <b>Viber Out</b>. You can call any landline or mobile number worldwide, even if the person doesn't have Viber and isn't online. Only you need Viber and an internet connection. It's paid, using <b>World Credit</b> (per-minute by country) or a monthly <b>calling plan</b> like World Unlimited.",
+      articles:[{t:"Can I use Viber to call a regular phone number or landline?",c:"Viber Out"},{t:"Does the person I call with Viber Out need Viber or an internet connection?",c:"Viber Out"}] },
+    { rx:/cancel|auto.?renew|stop .*(charg|bill|plan)|unsubscrib|renew/i,
+      answer:"You can stop a Viber Out plan from renewing so you won't be billed again. Bought it in Viber? Open <b>Viber Out → your plan → turn off auto-renewal</b>. Subscribed through Google Play or the App Store? Cancel it there. Cancel at least <b>24 hours before</b> the renewal date; your remaining minutes stay usable until the period you've already paid for ends.",
+      articles:[{t:"How do I cancel a Viber Out plan or turn off auto-renewal?",c:"Viber Out"},{t:"Why was I charged for a Viber Out plan I didn't mean to renew?",c:"Viber Out"}] },
+    { rx:/block|activat|verif|sms|code|can.?t (log|get) in/i,
+      answer:"If you can't activate or your account is blocked: check the number (with country code) and your signal, tap <b>Resend code</b>, and if the SMS still doesn't arrive use <b>“Call me”</b> to get the code by an automated phone call. Blocks after repeated failed attempts with a clean history can usually be reviewed and lifted quickly.",
+      articles:[{t:"I didn't receive my activation / SMS verification code — what should I do?",c:"Account"},{t:"Why is my Viber account blocked, and how do I get it unblocked?",c:"Account"}] },
+    { rx:/frozen|kyc|verif.*(pending|review)|wallet.*(frozen|blocked)|withdraw/i,
+      answer:"If your Viber Pay wallet is <b>frozen</b> or verification is still <b>under review</b>, your money is safe. Verification is a regulated check — please <b>don't re-submit</b> your ID, as that restarts the review. Full verification unlocks your IBAN and withdrawals. A frozen wallet is reviewed by the specialist Payments team, who can look into it with your details.",
+      articles:[{t:"Why is my Viber Pay identity verification (KYC) still under review?",c:"Viber Pay"},{t:"Why is my Viber Pay wallet frozen, and how do I get it unblocked?",c:"Viber Pay"}] },
+    { rx:/whatsapp|differ|edit .*(message|sent)|disappear|secret|hidden|communit|more private/i,
+      answer:"Viber and WhatsApp overlap on core chat, but Viber's genuine differentiators are <b>Viber Out</b> (calling any phone number), <b>Viber Pay</b>, <b>unlimited message editing</b> (no time limit, vs WhatsApp's ~15 minutes), and <b>Communities</b> that scale to very large audiences.",
+      articles:[{t:"How is Viber different from WhatsApp?",c:"Features"},{t:"Can I edit a message after I've sent it? Is there a time limit?",c:"Features"}] }
+  ];
+  function wsMatch(q){ for(var i=0;i<WS.length;i++){ if(WS[i].rx.test(q)) return WS[i]; } return WS_DEFAULT; }
+  function wsAsk(q){ document.getElementById('wsInput').value=q; wsSearch(); }
+  var wsTyping=null;
+  function wsSearch(){
+    var q=document.getElementById('wsInput').value.trim(); if(!q) return;
+    var m=wsMatch(q);
+    var rel=m.articles.map(function(a){
+      return "<a class='rel-item' href='index.html'><span class='ri-ic'>📄</span><span class='ri-t'><span class='ri-title'>"+a.t+"</span><span class='ri-cat'>"+a.c+" · Viber Help Center</span></span><span class='ri-chev'>›</span></a>";
+    }).join('');
+    var r=document.getElementById('wsResult');
+    r.innerHTML = "<div class='ans-card'><div class='ans-head'><svg class='vmark'><use href='#viberMark'/></svg> AI Answer <span class='live'>Ada · answered instantly</span></div><div class='ans-body' id='wsAns'></div><div class='ans-foot'>Was this helpful?<span class='hf'><span>👍 Yes</span><span>👎 No</span></span></div></div><div class='rel'><div class='rel-h'>Related help articles</div>"+rel+"</div>";
+    r.classList.add('show');
+    if(wsTyping) clearInterval(wsTyping);
+    var el=document.getElementById('wsAns'), html=m.answer, plain=html.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'), i=0, step=Math.max(1,Math.ceil(plain.length/55));
+    wsTyping=setInterval(function(){ i+=step; el.textContent=plain.slice(0,i); if(i>=plain.length){ clearInterval(wsTyping); el.innerHTML=html; } }, 12);
   }
 </script>
 </body>
