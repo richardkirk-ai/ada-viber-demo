@@ -365,24 +365,8 @@
               <input id="wsInput" placeholder="Search for help — Viber Pay, Viber Out, your account…" onkeydown="if(event.key==='Enter')wsSearch()">
               <button onclick="wsSearch()">Search</button>
             </div>
-            <div class="search-suggest">Try:
-              <button onclick="wsAsk('Why is my Viber Pay payment pending?')">Viber Pay payment pending</button>
-              <button onclick="wsAsk('I topped up Viber Out but the credit is not showing')">Viber Out top-up missing</button>
-              <button onclick="wsAsk('Can I call a landline with Viber?')">Call a landline</button>
-              <button onclick="wsAsk('How do I cancel a Viber Out plan?')">Cancel a plan</button>
-            </div>
             <div class="search-result" id="wsResult"></div>
           </div>
-        </div>
-        <div class="api-flow">
-          <div class="h"><span class="tag">SE</span> How the search bar answers</div>
-<pre><span class="cmt">// Help Center search box → Ada Conversation API (server-side)</span>
-POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversations/{id}/messages</span>
-{ <span class="str">"author"</span>: { <span class="str">"role"</span>: <span class="str">"end_user"</span> },
-  <span class="str">"content"</span>: { <span class="str">"body"</span>: <span class="str">"Why is my Viber Pay payment pending?"</span> } }
-
-<span class="cmt">// Ada returns a generated answer + cited knowledge articles ↓</span>
-<span class="cmt">// rendered inline as the search result, linking to the FAQ pages.</span></pre>
         </div>
       </div>
 
@@ -398,18 +382,6 @@ POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversatio
             <div class="fg"><label>Message</label><div class="fld ta">I submitted my ID to verify Viber Pay over a week ago and it still says "under review". I can't withdraw to my bank. Can you tell me what's happening? Thanks, Elena</div></div>
             <button class="form-send">Send message</button>
             <div class="sent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a7d3f" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Sent — Ada is drafting a reply to your inbox…</div>
-          </div>
-          <div class="api-flow">
-            <div class="h"><span class="tag">SE</span> How the form reaches Ada</div>
-<pre><span class="cmt">// Help Center contact form → Ada Email API creates a conversation</span>
-POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversations/email</span>
-{
-  <span class="str">"from"</span>: <span class="str">"elena.petrou@gmail.com"</span>,
-  <span class="str">"subject"</span>: <span class="str">"Viber Pay verification · +30 691 000 5567"</span>,
-  <span class="str">"body"</span>: <span class="str">"My ID has said 'under review' for over a week…"</span>,
-  <span class="str">"metadata"</span>: { <span class="str">"product"</span>: <span class="str">"Viber Pay"</span>, <span class="str">"market"</span>: <span class="str">"GR"</span> }
-}
-<span class="cmt">// Ada answers from the Viber Pay knowledge base and emails back ↓ (Email tab)</span></pre>
           </div>
         </div>
       </div>
@@ -594,7 +566,10 @@ POST https://viber-ai-agent-demo.ada.support<span class="kw">/api/v2/conversatio
     { rx:/frozen|kyc|verif.*(pending|review)|wallet.*(frozen|blocked)|withdraw/i,
       answer:"If your Viber Pay wallet is <b>frozen</b> or verification is still <b>under review</b>, your money is safe. Verification is a regulated check — please <b>don't re-submit</b> your ID, as that restarts the review. Full verification unlocks your IBAN and withdrawals. A frozen wallet is reviewed by the specialist Payments team, who can look into it with your details.",
       articles:[{t:"Why is my Viber Pay identity verification (KYC) still under review?",c:"Viber Pay"},{t:"Why is my Viber Pay wallet frozen, and how do I get it unblocked?",c:"Viber Pay"}] },
-    { rx:/whatsapp|differ|edit .*(message|sent)|disappear|secret|hidden|communit|more private/i,
+    { rx:/more private|privacy|private than|advertis|marketing|\bmeta\b|my data|use.*data|sell.*data|track/i,
+      answer:"For your personal chats, both apps are end-to-end encrypted — so the real difference is what happens to your <b>data</b>. WhatsApp is owned by <b>Meta</b>, and Meta can use WhatsApp account and usage data (such as your phone number and how you use the app) across its family of apps for <b>advertising and marketing</b>. <b>Viber does not do this</b> — Viber doesn't use your personal data or your messages to target ads, and doesn't hand it to an advertising parent company. On top of that, Viber adds Secret Chats, disappearing messages and PIN-protected hidden chats for extra privacy.",
+      articles:[{t:"Is Viber more private than WhatsApp?",c:"Privacy"},{t:"What's the difference between a Secret Chat, a disappearing message, and a hidden chat?",c:"Privacy"}] },
+    { rx:/whatsapp|differ|edit .*(message|sent)|disappear|secret|hidden|communit/i,
       answer:"Viber and WhatsApp overlap on core chat, but Viber's genuine differentiators are <b>Viber Out</b> (calling any phone number), <b>Viber Pay</b>, <b>unlimited message editing</b> (no time limit, vs WhatsApp's ~15 minutes), and <b>Communities</b> that scale to very large audiences.",
       articles:[{t:"How is Viber different from WhatsApp?",c:"Features"},{t:"Can I edit a message after I've sent it? Is there a time limit?",c:"Features"}] }
   ];
