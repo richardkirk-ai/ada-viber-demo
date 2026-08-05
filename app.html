@@ -340,6 +340,7 @@
     var b=(m.body||"").trim();
     if (!b) return;
     if (GREETING_PREFIX_RX.test(b)) return;   // we show our own local greeting
+    awaitingReply=false; clearTimeout(watchdog);
     addBot(b);
   }
 
@@ -367,15 +368,23 @@
     list.forEach(function(txt){ var b=document.createElement("button"); b.className="chat-chip"; b.textContent=txt; b.onclick=function(){ send(txt); }; chips.appendChild(b); });
   }
   function onSend(){ var t=$("chatText").value.trim(); if(t) send(t); }
+  var awaitingReply=false, watchdog=null;
   function send(text){
     $("chatText").value="";
     chips.innerHTML="";
     addUser(text);
     showTyping();
+    awaitingReply=true;
+    clearTimeout(watchdog);
+    // Watchdog: if no live reply arrives, degrade gracefully instead of typing forever.
+    watchdog=setTimeout(function(){
+      if(!awaitingReply) return;
+      awaitingReply=false; hideTyping();
+      addBot("I'm having a little trouble connecting to the assistant right now — please try again in a moment. 🙏");
+      console.warn("[Viber demo] No live reply from the Ada agent. If this persists, add this site's origin ("+location.origin+") to the viber-ai-agent-demo bot's *allowed websites* (or enable 'all websites') in the Ada dashboard → Chat settings.");
+    }, 24000);
     if (window.adaEmbed && window.adaEmbed.sendMessage){
-      window.adaEmbed.sendMessage(text).catch(function(){ hideTyping(); addBot("I had trouble sending that — please try again in a moment."); });
-    } else {
-      setTimeout(function(){ hideTyping(); addBot("_Connecting to the agent…_ one moment — if this persists, the demo bot may need this site added to its allowed websites."); }, 1200);
+      window.adaEmbed.sendMessage(text).catch(function(){ awaitingReply=false; clearTimeout(watchdog); hideTyping(); addBot("I had trouble sending that — please try again in a moment."); });
     }
   }
 
