@@ -242,22 +242,12 @@ tile.onclick = () =&gt; window.adaEmbed.<span class="kw">toggle</span>();   <spa
   <div>© 2026 Rakuten Viber · Demo Help Center</div>
 </footer>
 
-<!-- proactive toast -->
-<div class="toast" id="toast">
-  <button class="txc" onclick="document.getElementById('toast').classList.remove('show')">&times;</button>
-  <svg class="tav"><use href="#viberMark"/></svg>
-  <div class="tt">
-    <div class="tn">Viber AI Assistant</div>
-    <div class="tm">👋 Looking for something about <b>Viber Pay</b> or <b>Viber Out</b>? I can check a transaction or top-up for you right now.</div>
-    <button class="tcta" onclick="openAdaChat()">Ask a question</button>
-  </div>
-</div>
-
 <div class="viewswitch">
   <a class="on" href="index.html">Web</a>
   <a href="channels.html">Channels</a>
   <a href="app.html">App</a>
   <a href="custom.html">Custom UI</a>
+  <a href="mcp.html">MCP</a>
 </div>
 
 <script>
@@ -280,7 +270,6 @@ tile.onclick = () =&gt; window.adaEmbed.<span class="kw">toggle</span>();   <spa
     });
   }
   function openAdaChat(){
-    document.getElementById('toast').classList.remove('show');
     ensureAdaStarted().then(function(){
       if (window.adaEmbed && typeof window.adaEmbed.toggle === 'function') window.adaEmbed.toggle();
     });
@@ -298,8 +287,6 @@ tile.onclick = () =&gt; window.adaEmbed.<span class="kw">toggle</span>();   <spa
   function hintPulse(){ /* no-op focus hook */ }
 
   ensureAdaStarted();
-  // proactive toast after 6s
-  setTimeout(function(){ document.getElementById('toast').classList.add('show'); }, 6000);
 </script>
 
 <!-- ============================================================ -->
