@@ -586,7 +586,7 @@
       return "<a class='rel-item' href='index.html'><span class='ri-ic'>📄</span><span class='ri-t'><span class='ri-title'>"+a.t+"</span><span class='ri-cat'>"+a.c+" · Viber Help Center</span></span><span class='ri-chev'>›</span></a>";
     }).join('');
     var r=document.getElementById('wsResult');
-    r.innerHTML = "<div class='ans-card'><div class='ans-head'><svg class='vmark'><use href='#viberMark'/></svg> AI Answer <span class='live'>Ada · answered instantly</span></div><div class='ans-body' id='wsAns'></div><div class='ans-foot'>Was this helpful?<span class='hf'><span>👍 Yes</span><span>👎 No</span></span></div></div><div class='rel'><div class='rel-h'>Related help articles</div>"+rel+"</div>";
+    r.innerHTML = "<div class='ans-card'><div class='ans-head'><svg class='vmark'><use href='#viberMark'/></svg> AI Answer <span class='live'>Ada · answered instantly</span></div><div class='ans-body' id='wsAns'></div></div><div class='rel'><div class='rel-h'>Related help articles</div>"+rel+"</div>";
     r.classList.add('show');
     if(wsTyping) clearInterval(wsTyping);
     var el=document.getElementById('wsAns'), html=m.answer, plain=html.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'), i=0, step=Math.max(1,Math.ceil(plain.length/55));
